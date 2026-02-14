@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sahana ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* ---------- BACKGROUND SLIDESHOW ---------- */
+.slideshow {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: opacity 1s ease;
+    animation: zoom 8s ease-in-out infinite alternate;
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0,0,0,0.55),
+                                rgba(0,0,0,0.65));
+}
+
+/* ---------- SCENES ---------- */
+.scene {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    transition: opacity 2s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ---------- TEXT ---------- */
+.title {
+    font-size: 28px;
+    color: #ff6b81;
+    text-shadow: 0 0 15px rgba(255, 75, 92, 0.6);
+    opacity: 0;
+    animation: fadeIn 3s forwards;
+}
+
+.subtitle {
+    font-size: 20px;
+    margin-top: 10px;
+    opacity: 0;
+    animation: fadeIn 5s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Glass effect text */
+.text {
+    font-size: 26px;
+    padding: 20px;
+    max-width: 70%;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    text-shadow: 0 0 10px rgba(0,0,0,0.9);
+}
+
+/* ---------- BUTTONS ---------- */
+.btn-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff4b5c;
+    color: white;
+}
+
+#noBtn {
+    background: white;
+    color: #ff4b5c;
+    z-index: 50;
+}
+
+.funny-text {
+    font-size: 12px;
+    color: #ff9aa2;
+}
+
+.couple-gif {
+    width: 260px;
+    margin-top: 20px;
+    animation: popIn 1s ease forwards;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- HEARTS ---------- */
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop preload="auto">
+    <source src="music.webm" type="audio/webm">
+</audio>
+
+<!-- GLOBAL SLIDESHOW -->
+<div class="slideshow">
+    <img id="slide" src="photo1.jpg">
+    <div class="overlay"></div>
+</div>
+
+<!-- Scene 1 -->
+<div class="scene" id="scene1">
+    <div class="title">Happy Valentine's Day ❤️</div>
+    <div class="subtitle">Rakesh ❤️ Sahana</div>
+</div>
+
+<!-- Scene 2 -->
+<div class="scene hidden" id="scene2">
+    <div class="text" id="memoryText"></div>
+</div>
+
+<!-- Scene 4 -->
+<div class="scene hidden" id="scene4">
+    <h1 style="margin-bottom: 0;">Sahana, do you still love me? ❤️</h1>
+    <p class="funny-text">⚠️ Choosing No may cause unexpected consequences 😂</p>
+    <div class="btn-group">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 😅</button>
+    </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+const music = document.getElementById("music");
+const scene1 = document.getElementById("scene1");
+const scene2 = document.getElementById("scene2");
+const scene4 = document.getElementById("scene4");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const hearts = document.getElementById("hearts");
+
+const photos = [
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg",
+    "photo4.jpg",
+    "photo5.jpg",
+    "photo7.jpg",
+    "photo9.jpg",
+    "photo10.jpg"
+];
+
+/* ---------- SLIDESHOW ---------- */
+function slideshow() {
+    let i = 0;
+    const slide = document.getElementById("slide");
+
+    setInterval(() => {
+        slide.style.opacity = 0;
+        setTimeout(() => {
+            i = (i + 1) % photos.length;
+            slide.src = photos[i];
+            slide.style.opacity = 1;
+        }, 400);
+    }, 3500);
+}
+slideshow();
+
+/* ---------- SCENE FLOW ---------- */
+setTimeout(() => {
+    music.play().catch(()=>{});
+    scene1.classList.add("hidden");
+    scene2.classList.remove("hidden");
+    typing("From strangers to forever... every moment with you became my favourite memory ❤️");
+}, 4000);
+
+setTimeout(() => {
+    scene4.classList.remove("hidden");
+    scene2.classList.add("hidden");
+}, 10000);
+
+/* ---------- TYPING ---------- */
+function typing(text) {
+    let i = 0;
+    const el = document.getElementById("memoryText");
+    const t = setInterval(() => {
+        el.innerHTML += text[i];
+        i++;
+        if (i >= text.length) clearInterval(t);
+    }, 45);
+}
+
+/* ---------- NO BUTTON TEXT + MOVE ---------- */
+const noTexts = [
+    "This can't be right 😄",
+    "System error... try Yes 😌",
+    "No button feeling shy 🙈",
+    "My heart says Yes only 💖",
+    "Wrong answer detected 😜",
+    "Try pressing Yes maybe 😉",
+    "Love says Yes ❤️",
+    "Don't break my heart 🥺",
+    "Last chance... Yes? 😄",
+    "Even this button wants Yes 😅",
+    "Romantic people choose Yes 💕",
+    "Wait... 😳",
+    "Think again 🤔",
+    "Are you sure? ❤️"
+];
+
+let ni = 0;
+
+noBtn.addEventListener("mouseover", () => {
+
+    noBtn.style.position = "fixed";
+
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const maxX = window.innerWidth - btnWidth;
+    const maxY = window.innerHeight - btnHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    ni = (ni + 1) % noTexts.length;
+    noBtn.innerText = noTexts[ni];
+});
+
+/* ---------- YES CLICK ---------- */
+yesBtn.addEventListener("click", () => {
+    scene4.innerHTML = `
+        <h1>Yes ❤️<br>Rakesh loves you forever 💖</h1>
+        <img src="https://i.pinimg.com/originals/0c/da/2f/0cda2f2d00fcdfb94e6efd7aeec005e0.gif" class="couple-gif">
+        <p>Our story continues...</p>
+    `;
+    heartAnimation();
+});
+
+/* ---------- HEART ANIMATION ---------- */
+function heartAnimation() {
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (20 + Math.random() * 20) + "px";
+        hearts.appendChild(h);
+        setTimeout(() => h.remove(), 4000);
+    }, 200);
+}
+</script>
+
+</body>
+</html>
